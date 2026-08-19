@@ -17,7 +17,7 @@ app.use(async (req, res, next) => {
         if (!databaseReady) {
             if (!databasePromise) {
                 // PERBAIKAN 2: Gunakan fungsi authenticate() bawaan Sequelize
-                databasePromise = db.sequelize.authenticate();
+                databasePromise = db.sequelize.sync({alter:true});
             }
 
             await databasePromise;
