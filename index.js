@@ -27,7 +27,11 @@ app.use(async (req, res, next) => {
     } catch (error) {
     console.error("Error connecting to the database:", error.message);
 
-    databasePromise = null;}
+    databasePromise = null;
+    return res.status(500).json({
+         error: "Database connection error" 
+        });
+    }
 }
 );
 
